@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <script src="sg-web.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>소비가드 설치 - 모아마켓</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="install">
+  <main class="container install">
+    <section class="install-hero">
+      <div class="install-icon">🛡️</div>
+      <div>
+        <h1>소비가드 크롬 확장프로그램 설치</h1>
+        <p>검색·구매 이력과 결제 행동을 분석해서 충동구매 위험도를 알려주고, 위험할 땐 결제를 잠시 보류해 줍니다.</p>
+      </div>
+    </section>
+
+    <section class="panel install-status" id="install-status" data-state="checking">
+      <span class="status-dot"></span>
+      <span id="install-status-text">설치 여부를 확인하는 중…</span>
+    </section>
+
+    <ol class="steps">
+      <li class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h2>확장프로그램 내려받기</h2>
+          <p>아래 버튼을 누르면 <code>sobiguard-extension.zip</code> 파일이 <b>다운로드 폴더</b>에 저장됩니다.</p>
+          <a class="btn btn-primary" id="download-btn" href="download/sobiguard-extension.zip" download>⬇️ 소비가드 다운로드 <span id="ext-version"></span></a>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h2>압축 풀기</h2>
+          <p>다운로드 폴더에서 zip 파일을 <b>마우스 오른쪽 클릭 → 모두 압축 풀기 → 압축 풀기</b>를 누르세요.</p>
+          <div class="warn-box">
+            <b>⚠️ zip 파일을 더블클릭해서 들어가기만 하면 안 돼요!</b>
+            그건 압축이 풀린 게 아니라 zip 안을 들여다보는 것뿐이라 크롬이 읽지 못해요.
+            파일 탐색기에 <b>"압축된 크기", "비율"</b> 같은 칸이 보이면 아직 zip 안이에요.
+          </div>
+          <p class="notice">⚠️ 압축을 푼 폴더는 지우지 마세요. 크롬은 그 폴더에서 확장프로그램을 계속 읽어 옵니다. 바탕화면이나 문서 폴더처럼 찾기 쉬운 곳으로 옮겨 두면 좋아요.</p>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h2>크롬 확장프로그램 관리 화면 열기</h2>
+          <p>보안 때문에 웹페이지에서 바로 열 수는 없어요. 아래 주소를 복사해서 <b>새 탭 주소창</b>에 붙여넣으세요.</p>
+          <div class="copy-row">
+            <code id="ext-url">chrome://extensions</code>
+            <button type="button" class="btn btn-outline" id="copy-btn">주소 복사</button>
+          </div>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h2>개발자 모드 켜고 폴더 불러오기</h2>
+          <ol class="sub-steps">
+            <li>오른쪽 위 <b>개발자 모드</b> 스위치를 켭니다.</li>
+            <li>왼쪽 위 <b>압축해제된 확장 프로그램 로드</b>를 누릅니다.</li>
+            <li>압축을 푼 곳에서 <b><code>sobiguard-extension</code></b> 폴더(안에 <code>manifest.json</code>이 보이는 폴더)를 선택합니다.</li>
+          </ol>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <h2>시작하기</h2>
+          <ol class="sub-steps">
+            <li>설치하면 <b>"소비가드 설치 완료!"</b> 안내 탭이 자동으로 열려요. 거기서 <b>쇼핑몰 열고 시작하기</b>를 누르세요.</li>
+            <li>쇼핑몰에 뜨는 <b>시작하기 창</b>에서 <b>Google 계정으로 시작하기</b>를 누르고(Google 없이도 가능), 나의 특징과 한 달 예산을 고르면 끝!</li>
+            <li>창을 닫았다면 화면 오른쪽 아래 <b>🛡️ 소비가드 시작하기</b> 버튼을 누르세요.</li>
+            <li>(선택) 주소창 오른쪽 퍼즐 🧩 → 소비가드 옆 📌을 누르면 툴바에 아이콘이 고정돼요.</li>
+          </ol>
+          <a class="btn btn-outline" href="./">쇼핑하러 가기 →</a>
+        </div>
+      </li>
+    </ol>
+
+    <section class="panel">
+      <h2>문제가 생겼나요?</h2>
+      <dl class="faq">
+        <dt>폴더를 골라도 아무 일도 안 일어나거나 오류가 나요</dt>
+        <dd>zip 파일 <b>안</b>의 폴더를 고른 경우가 대부분이에요. 2단계처럼 <b>모두 압축 풀기</b>를 먼저 하세요.
+          모아마켓 폴더(바탕화면의 <code>소비가드-충동구매방지</code>)가 있다면, 그 안의 <b>확장프로그램 설치 도우미.bat</b>을 더블클릭하면 zip 없이 바로 설치할 수 있어요.</dd>
+        <dt>크롬을 열면 "Chrome 사용자 선택" 창이 떠요</dt>
+        <dd>프로필이 여러 개라서 그래요. 평소 쓰는 프로필을 누른 뒤, 그 창에서 설치하세요. 확장프로그램은 설치한 프로필에서만 동작해요.</dd>
+        <dt>"매니페스트 파일이 없거나 읽을 수 없습니다"라고 떠요</dt>
+        <dd>폴더를 한 단계 잘못 골랐어요. <code>manifest.json</code> 파일이 바로 보이는 <code>sobiguard-extension</code> 폴더를 선택하세요.</dd>
+        <dt>설치했는데 쇼핑몰 화면에 아무것도 안 나와요</dt>
+        <dd>확장프로그램을 설치하기 전에 열어 둔 탭은 새로고침해야 합니다. 그래도 안 되면 주소가 <code>http://localhost:8787</code>인지 확인하세요.</dd>
+        <dt>새 버전으로 바꾸고 싶어요</dt>
+        <dd><code>chrome://extensions</code>에서 기존 소비가드를 <b>삭제</b>한 뒤 1단계부터 다시 하세요. (같은 아이디로 로그인하면 기록은 새로 시작됩니다)</dd>
+        <dt>"개발자 모드 확장 프로그램 사용 중지" 알림이 떠요</dt>
+        <dd>웹스토어를 거치지 않고 설치한 확장프로그램에 크롬이 띄우는 안내예요. 시연용이니 닫으면 됩니다.</dd>
+      </dl>
+    </section>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/install.js"></script>
+</body>
+</html>

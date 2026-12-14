@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <script src="../../sg-web.js"></script>
+  <meta charset="utf-8">
+  <title>소비가드</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <div class="logo"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 4.4 5.5v6c0 4.7 3.2 8.6 7.6 9.9 4.4-1.3 7.6-5.2 7.6-9.9v-6Z" fill="currentColor"/><rect x="9" y="8.4" width="2.1" height="6.8" rx="1.05" fill="#fff"/><rect x="12.9" y="8.4" width="2.1" height="6.8" rx="1.05" fill="#fff"/></svg>소비가드 <small id="ver"></small></div>
+    <button type="button" id="btn-settings" class="link"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9.5M18.5 7H20M4 17h3.5M12.5 17H20"/><circle cx="16" cy="7" r="2.3"/><circle cx="10" cy="17" r="2.3"/></svg>설정</button>
+  </header>
+
+  <section id="view-login" class="view" hidden>
+    <h1>소비가드 시작하기</h1>
+    <p class="muted">쿠팡·네이버 쇼핑·11번가에서 결제 직전에 충동구매를 한 번 더 잡아 드려요.</p>
+    <button type="button" id="signup-open" class="btn primary">회원가입</button>
+    <button type="button" id="google-start" class="btn google"><img src="../options/google.svg" alt="" width="16" height="16"> 구글 계정으로 시작하기</button>
+    <div id="google-confirm" class="confirm" hidden></div>
+    <p class="hint">이미 가입했다면 <button type="button" class="link" id="login-open">이메일로 로그인</button> · 구글 계정은 처음엔 가입, 다음부턴 로그인돼요.</p>
+    <details class="local"><summary>가입 없이 이 컴퓨터에서만 쓰기</summary>
+      <form id="login-form" autocomplete="off">
+        <label for="login-id">이름 또는 아이디 <span class="small">(아무거나 괜찮아요)</span></label>
+        <input id="login-id" type="text" placeholder="예) 홍길동">
+        <button type="submit" class="btn primary">시작하기</button>
+      </form>
+    </details>
+  </section>
+
+  <section id="view-dash" class="view" hidden>
+    <div id="checkins" class="card checkins" hidden></div>
+    <div class="hero">
+      <div class="hero-top"><span class="k">참아서 아낀 돈</span><span id="dash-mode" class="pill"></span></div>
+      <div class="v" id="stat-saved">0원</div>
+    </div>
+    <div class="card">
+      <div class="row"><span class="label">이번 달 쓴 돈</span><span id="budget-text" class="num"></span></div>
+      <div class="bar"><div id="budget-bar"></div></div>
+      <p class="muted small rate"><span id="rate-text"></span> <button type="button" class="link" id="go-stats">그래프 보기</button></p>
+    </div>
+    <dl class="facts">
+      <div><dt>이번 주 검색</dt><dd id="stat-search">0</dd></div>
+      <div><dt>구매 기록</dt><dd id="stat-orders">0</dd></div>
+    </dl>
+    <p id="no-history" class="warn" hidden><b>구매 기록이 없어요</b>지난 주문을 불러오면 "평소와 다른 충동구매"를 훨씬 정확히 구분해요. <button type="button" class="link" id="go-history">불러오는 방법 보기</button></p>
+    <div class="shops" role="list" aria-label="쇼핑하러 가기">
+      <button type="button" role="listitem" class="shop" data-url="https://www.coupang.com/"><span>쿠팡</span><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+      <button type="button" role="listitem" class="shop" data-url="https://shopping.naver.com/ns/home"><span>네이버 쇼핑</span><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+      <button type="button" role="listitem" class="shop" data-url="https://www.11st.co.kr/"><span>11번가</span><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+      <button type="button" role="listitem" class="shop" data-shop="1"><span>모아마켓 <small>시연</small></span><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+    <p class="foot"><strong id="dash-name" hidden></strong><span id="dash-account" class="account"></span></p>
+    <p class="muted small" id="tips" hidden></p>
+  </section>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="../lib/selfupdate.js"></script>
+  <script src="../lib/text.js"></script>
+  <script src="../lib/kb.js"></script>
+  <script src="../lib/profile.js"></script>
+  <script src="../lib/engine.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

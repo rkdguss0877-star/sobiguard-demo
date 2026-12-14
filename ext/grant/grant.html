@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <script src="../../sg-web.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>소비가드 · 상세 이미지 읽기 허락</title>
+  <link rel="stylesheet" href="grant.css">
+</head>
+<body>
+  <main class="card">
+    <div class="logo"><img src="../icons/icon48.png" alt="" width="32" height="32"> 소비가드</div>
+    <h1>상세 이미지를 읽어도 될까요?</h1>
+    <p>판매자가 '상세페이지 참조'라고만 적은 항목을 AI가 상세 이미지에서 읽으려고 해요. 그런데 이 상품의 상세 이미지는 쇼핑몰이 아닌 아래 이미지 서버에 올려져 있어요.</p>
+    <ul id="hosts" class="hosts"></ul>
+    <p class="muted">아래 버튼을 누르면 크롬이 '데이터 읽기 및 변경' 허락 창을 띄워요. 소비가드는 이 사이트에서 <b>상세 이미지를 받는 데에만</b> 쓰고, 다른 정보는 읽거나 바꾸지 않아요. 허락은 크롬의 확장 프로그램 관리 화면(소비가드 → 세부정보 → 사이트 액세스)에서 언제든 거둘 수 있어요.</p>
+    <div class="btns">
+      <button type="button" id="ok" class="btn primary">허락하고 읽기</button>
+      <button type="button" id="no" class="btn">허락하지 않기</button>
+    </div>
+    <p id="msg" class="msg" role="status" aria-live="polite"></p>
+  </main>
+  <script src="grant.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <script src="sg-web.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>주문 완료 - 모아마켓</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="complete">
+  <main class="container">
+    <section class="complete panel">
+      <div class="big">✅</div>
+      <h1>주문이 완료되었습니다</h1>
+      <p id="complete-info" class="notice"></p>
+      <div class="actions" style="justify-content:center">
+        <a class="btn btn-primary" href="./">홈으로</a>
+        <a class="btn btn-outline" href="orders.html">주문내역 보기</a>
+      </div>
+    </section>
+  </main>
+  <script src="js/common.js"></script>
+  <script>
+    const id = Moa.param('order');
+    const o = Moa.localOrders().find((x) => x.orderId === id);
+    document.getElementById('complete-info').textContent = o
+      ? `주문번호 ${o.orderId} · ${o.name} ${o.qty}개 · ${Moa.won(o.price * o.qty)} (가상 결제)`
+      : '주문 정보를 찾을 수 없습니다.';
+  </script>
+</body>
+</html>

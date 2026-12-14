@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <script src="sg-web.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>소비가드 넣기 (처음 한 번만)</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .path-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 6px 0 4px; }
+    .path-row code { padding: 8px 10px; background: #f3f5f9; border-radius: 8px; word-break: break-all; font-size: 13px; }
+    .big { font-size: 18px; }
+    kbd { border: 1px solid #c9ccd3; border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; font-size: 13px; background: #fff; }
+    .shop-links { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; }
+  </style>
+</head>
+<body data-page="setup">
+  <main class="container install">
+    <section class="install-hero">
+      <div class="install-icon">🛡️</div>
+      <div>
+        <h1>소비가드 넣기 · 처음 한 번만 (1분)</h1>
+        <p>실제 쿠팡·네이버 쇼핑에서 쓰려면 크롬에 한 번 직접 넣어야 해요. 크롬은 보안상 이 단계만큼은 사람이 폴더를 고르게 해 두었어요.</p>
+      </div>
+    </section>
+
+    <section class="panel install-status" id="done" data-state="checking" hidden>
+      <span class="status-dot"></span>
+      <span id="done-text">소비가드가 이 크롬에서 동작하는지 확인하는 중…</span>
+    </section>
+    <section class="panel" id="next" hidden>
+      <h2>이제 이렇게 써 보세요</h2>
+      <p class="shop-links">
+        <a class="btn btn-primary" href="https://www.coupang.com/" target="_blank" rel="noopener">쿠팡 열기</a>
+        <a class="btn btn-primary" href="https://shopping.naver.com/ns/home" target="_blank" rel="noopener">네이버 쇼핑 열기</a>
+        <a class="btn btn-outline" href="https://www.11st.co.kr/" target="_blank" rel="noopener">11번가 열기</a>
+        <a class="btn btn-outline" href="./">모아마켓(시연용)</a>
+      </p>
+      <ol class="sub-steps">
+        <li>처음 한 번 <b>시작하기 창</b>이 떠요. <b>Google 계정으로 시작하기</b>를 누르세요. 이 크롬에 Google 계정이 로그인되어 있지 않으면 창의 <b>크롬 로그인 화면 열기</b>로 먼저 로그인하면 돼요 (Google 없이 쓰기도 가능).</li>
+        <li>쿠팡이나 네이버 쇼핑에서 상품을 검색하고 열어 보세요.</li>
+        <li>상품 화면 옆에 소비가드가 <b>위험도·리뷰 단점·가격 비교</b>를 보여 줘요.</li>
+        <li><b>바로구매·구매하기</b>를 누르면 결제 전에 한 번 더 물어봐요. (실제로 사지 않으려면 '사지 않을게요'를 누르면 돼요)</li>
+      </ol>
+      <p class="notice">다음부터는 바탕화면 폴더의 <b>소비가드 크롬 실행.bat</b>만 누르면 이 크롬이 바로 열려요.</p>
+    </section>
+
+    <ol class="steps" id="steps">
+      <li class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h2>먼저 <b>[경로 복사]</b>를 누르세요</h2>
+          <div class="path-row"><button type="button" class="btn btn-primary" id="copy-path">경로 복사</button><code id="ext-path">불러오는 중…</code></div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h2>옆 탭 '확장 프로그램'에서 <b>[압축해제된 확장 프로그램 로드]</b></h2>
+          <p>왼쪽 위에 있어요. 개발자 모드는 미리 켜 두었어요. (버튼이 안 보이면 오른쪽 위 <b>개발자 모드</b> 스위치를 켜세요)</p>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h2>폴더 선택 창에서 <kbd>Ctrl</kbd> + <kbd>V</kbd> → <b>[폴더 선택]</b></h2>
+          <p>붙여넣기가 안 되면 창 왼쪽에서 <b>바탕 화면 → 소비가드-충동구매방지 → extension</b> 폴더를 한 번 누르고 <b>[폴더 선택]</b>을 누르세요.</p>
+          <p>끝나면 이 설치용 창이 저절로 닫히고 쇼핑용 크롬이 열려요. 다음부터는 <b>소비가드 크롬 실행</b>만 누르면 바로 열려요.</p>
+        </div>
+      </li>
+    </ol>
+
+    <section class="panel" id="help">
+      <h2>안 될 때</h2>
+      <dl class="faq">
+        <dt>"매니페스트 파일이 없거나 읽을 수 없습니다"</dt>
+        <dd>다른 폴더를 골랐어요. 위의 경로(끝이 <code>extension</code>)를 다시 붙여넣고 폴더 선택을 누르세요.</dd>
+        <dt>폴더 선택 창에서 붙여넣기가 안 돼요</dt>
+        <dd>폴더 선택 창을 닫고 1번 <b>[경로 복사]</b>부터 다시 하거나, 창 맨 아래 <b>폴더:</b> 칸을 한 번 누른 뒤 <kbd>Ctrl</kbd> + <kbd>V</kbd>를 누르세요.</dd>
+      </dl>
+    </section>
+  </main>
+  <script>
+    (async () => {
+      // 설치가 끝난 뒤(?done=1): 이 탭에 소비가드가 붙었는지 확인 (모아마켓 주소라 소비가드가 표시를 남김)
+      if (new URLSearchParams(location.search).has('done')) {
+        document.querySelector('.install-hero h1').textContent = '소비가드를 넣었어요!';
+        document.querySelector('.install-hero p').textContent = '이 창이 쇼핑용 크롬이에요. 자동 조작 표시가 없는 일반 크롬이라 쿠팡·네이버에서도 그대로 쓸 수 있어요.';
+        document.getElementById('steps').hidden = true;
+        document.getElementById('help').hidden = true;
+        const done = document.getElementById('done');
+        done.hidden = false;
+        setTimeout(() => {
+          const on = document.documentElement.dataset.sobiguard;
+          done.dataset.state = on ? 'ok' : 'missing';
+          document.getElementById('done-text').textContent = on
+            ? `✅ 소비가드(v${on})가 이 크롬에서 동작 중이에요.`
+            : '아직 소비가드가 보이지 않아요. 이 창을 모두 닫고 소비가드 크롬 실행.bat을 다시 눌러 주세요.';
+          document.getElementById('next').hidden = !on;
+        }, 1500);
+        return;
+      }
+      const box = document.getElementById('ext-path');
+      try {
+        box.textContent = (await (await fetch('api/extension-info')).json()).path;
+      } catch {
+        box.textContent = '바탕화면 > 소비가드-충동구매방지 > extension';
+      }
+      document.getElementById('copy-path').addEventListener('click', async (e) => {
+        try {
+          await navigator.clipboard.writeText(box.textContent);
+          e.target.textContent = '복사됨 ✓';
+        } catch {
+          getSelection().selectAllChildren(box);
+          e.target.textContent = 'Ctrl+C로 복사하세요';
+        }
+        setTimeout(() => { e.target.textContent = '경로 복사'; }, 2500);
+      });
+    })();
+  </script>
+</body>
+</html>

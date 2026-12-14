@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <script src="../../sg-web.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>소비가드 설치 완료</title>
+  <link rel="stylesheet" href="welcome.css">
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <img src="../icons/icon128.png" alt="" width="72" height="72">
+      <div>
+        <h1>소비가드 설치 완료</h1>
+        <p>이제 평소처럼 쇼핑하면, 결제 직전에 충동구매를 한 번 더 잡아 드려요.</p>
+      </div>
+    </header>
+
+    <section class="step">
+      <div class="num">1</div>
+      <div class="body">
+        <h2>회원가입하고 쇼핑몰에서 바로 시작</h2>
+        <p><b>회원가입</b>(이메일 또는 구글 계정) → 나의 특징(선택) → 한 달 예산을 고르면 끝이에요. 쇼핑몰을 열면 나오는 <b>시작하기 창</b>에서도 가입할 수 있어요.</p>
+        <div class="shops"><button type="button" class="btn" id="open-signup">회원가입 페이지 열기</button></div>
+        <div class="shops">
+          <button type="button" class="btn" data-url="https://www.coupang.com/">쿠팡 열기</button>
+          <button type="button" class="btn" data-url="https://shopping.naver.com/ns/home">네이버 쇼핑 열기</button>
+          <button type="button" class="btn ghost" data-url="https://www.11st.co.kr/">11번가 열기</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="num">2</div>
+      <div class="body">
+        <h2>지난 구매 기록 불러오기 <span class="opt">권장</span></h2>
+        <p>평소에 무엇을 얼마에 사는지 알아야 "평소와 다른 충동구매"를 정확히 구분해요.
+          주문내역 화면을 열면 소비가드가 주문을 찾아서, 확인을 받은 뒤 가져와요.</p>
+        <div class="shops">
+          <button type="button" class="btn ghost" data-url="https://mc.coupang.com/ssr/desktop/order/list">쿠팡 주문목록</button>
+          <button type="button" class="btn ghost" data-url="https://pay.naver.com/pc/history">네이버페이 구매내역</button>
+          <button type="button" class="btn ghost" id="open-options">설정에서 직접 추가</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="num">3</div>
+      <div class="body">
+        <h2>시연용 쇼핑몰로 체험 <span class="opt">선택</span></h2>
+        <p id="shop-status" class="status checking">시연용 쇼핑몰(모아마켓)이 켜져 있는지 확인하는 중…</p>
+        <div id="shop-help" hidden>
+          <p>바탕화면의 <b>소비가드-충동구매방지</b> 폴더에서 <b>쇼핑몰 실행.bat</b>을 더블클릭하면 켜져요.</p>
+          <button type="button" id="recheck" class="btn ghost">다시 확인하기</button>
+        </div>
+        <button type="button" id="open-shop" class="btn" hidden>모아마켓 열기 →</button>
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="num">4</div>
+      <div class="body">
+        <h2>AI를 더 똑똑하게: Gemini 무료 키 연결 <span class="opt">추천</span></h2>
+        <p>키를 연결하면 상품을 열 때 AI가 <b>상세페이지·상세 이미지</b>를 읽어 정리하고, <b>리뷰를 모두 읽어</b> 장단점·광고성 리뷰 의심을 알려 주고, <b>지금 사도 되는 가격인지</b> 판단해요.
+          아래 버튼을 누르고 → Google AI Studio에서 키 옆 <b>복사</b> 아이콘 → 설정 탭으로 돌아오면 저절로 연결돼요.</p>
+        <div class="shops">
+          <button type="button" class="btn" id="open-gemini">무료 키 받고 연결하기</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tip">
+      <b>팁</b> 주소창 오른쪽 퍼즐 모양(확장 프로그램) → 소비가드 옆 고정 핀을 누르면 청록색 방패 아이콘이 항상 보여요.
+      <b>Gemini·Claude AI</b>와 <b>네이버 쇼핑 가격 비교</b>(네이버 API 키)는 설정에서 켤 수 있어요. 없어도 모든 기본 기능이 동작해요.
+    </section>
+  </main>
+  <script src="../lib/selfupdate.js"></script>
+  <script src="welcome.js"></script>
+</body>
+</html>

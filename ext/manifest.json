@@ -1,0 +1,160 @@
+{
+  "manifest_version": 3,
+  "name": "소비가드 - 충동구매 방지",
+  "version": "8.9.2",
+  "description": "쿠팡·네이버 쇼핑·11번가에서 결제 직전에 충동구매 위험도를 알려 주고, 위험하면 결제를 잠시 멈춰 한 번 더 생각하게 돕는 확장 프로그램이에요. 리뷰·가격 비교도 한눈에.",
+  "action": {
+    "default_title": "소비가드",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "permissions": [
+    "storage",
+    "identity",
+    "identity.email",
+    "alarms",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "https://www.coupang.com/*",
+    "https://m.coupang.com/*",
+    "https://cart.coupang.com/*",
+    "https://checkout.coupang.com/*",
+    "https://mc.coupang.com/*",
+    "https://smartstore.naver.com/*",
+    "https://m.smartstore.naver.com/*",
+    "https://brand.naver.com/*",
+    "https://m.brand.naver.com/*",
+    "https://shopping.naver.com/*",
+    "https://search.shopping.naver.com/*",
+    "https://msearch.shopping.naver.com/*",
+    "https://order.pay.naver.com/*",
+    "https://pay.naver.com/*",
+    "https://www.11st.co.kr/*",
+    "https://search.11st.co.kr/*",
+    "https://buy.11st.co.kr/*",
+    "https://m.11st.co.kr/*",
+    "http://localhost:8787/*",
+    "http://127.0.0.1:8787/*",
+    "https://api.anthropic.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://openapi.naver.com/*",
+    "https://apis.11st.co.kr/*",
+    "https://*.coupangcdn.com/*",
+    "https://*.pstatic.net/*",
+    "https://*.011st.com/*",
+    "https://www.googleapis.com/*",
+    "http://localhost:11434/*",
+    "http://127.0.0.1:11434/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.coupang.com/*",
+        "https://m.coupang.com/*",
+        "https://cart.coupang.com/*",
+        "https://checkout.coupang.com/*",
+        "https://mc.coupang.com/*",
+        "https://smartstore.naver.com/*",
+        "https://m.smartstore.naver.com/*",
+        "https://brand.naver.com/*",
+        "https://m.brand.naver.com/*",
+        "https://shopping.naver.com/*",
+        "https://search.shopping.naver.com/*",
+        "https://msearch.shopping.naver.com/*",
+        "https://order.pay.naver.com/*",
+        "https://pay.naver.com/*",
+        "https://www.11st.co.kr/*",
+        "https://search.11st.co.kr/*",
+        "https://buy.11st.co.kr/*",
+        "https://m.11st.co.kr/*",
+        "http://localhost:8787/*",
+        "http://127.0.0.1:8787/*"
+      ],
+      "run_at": "document_start",
+      "js": [
+        "lib/text.js",
+        "lib/kb.js",
+        "lib/profile.js",
+        "lib/reviews.js",
+        "lib/market.js",
+        "lib/price.js",
+        "lib/specs.js",
+        "lib/assistant.js",
+        "lib/charts.js",
+        "lib/engine.js",
+        "content/sites/base.js",
+        "content/sites/coupang.js",
+        "content/sites/naver.js",
+        "content/sites/elevenst.js",
+        "content/sites/moa.js",
+        "content/guard.js",
+        "content/icons.js",
+        "content/ui.js",
+        "content/panel.js",
+        "content/decision.js",
+        "content/onboarding.js",
+        "content/widget.js",
+        "content/checkin.js",
+        "content/nudge.js",
+        "content/pages.js",
+        "content/main.js"
+      ]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "content/ui.css",
+        "icons/icon48.png"
+      ],
+      "matches": [
+        "https://www.coupang.com/*",
+        "https://m.coupang.com/*",
+        "https://cart.coupang.com/*",
+        "https://checkout.coupang.com/*",
+        "https://mc.coupang.com/*",
+        "https://smartstore.naver.com/*",
+        "https://m.smartstore.naver.com/*",
+        "https://brand.naver.com/*",
+        "https://m.brand.naver.com/*",
+        "https://shopping.naver.com/*",
+        "https://search.shopping.naver.com/*",
+        "https://msearch.shopping.naver.com/*",
+        "https://order.pay.naver.com/*",
+        "https://pay.naver.com/*",
+        "https://www.11st.co.kr/*",
+        "https://search.11st.co.kr/*",
+        "https://buy.11st.co.kr/*",
+        "https://m.11st.co.kr/*",
+        "http://localhost:8787/*",
+        "http://127.0.0.1:8787/*"
+      ]
+    }
+  ],
+  "optional_permissions": [
+    "clipboardRead"
+  ]
+}

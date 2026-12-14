@@ -1,0 +1,93 @@
+{
+  "exportedAt": "2026-12-31T00:00:00.000Z",
+  "note": "소비가드 발표 시연용 기록 (가상): 고등학생 · 한 달 용돈 예산 5만 원 · 옷에 약함 · 지난 구매 5건. 설정 > 데이터 > 파일에서 불러오기로 넣으세요.",
+  "purchases": [
+    {
+      "group": "전자기기",
+      "key": null,
+      "name": "휴대폰 케이스",
+      "orderId": "import-휴대폰 케이스-14900-2026-10-09",
+      "orderedAt": 1791563557360,
+      "price": 14900,
+      "qty": 1,
+      "site": "moa",
+      "source": "import",
+      "typeId": "it_accessory"
+    },
+    {
+      "group": "패션",
+      "key": null,
+      "name": "양말 5켤레 세트",
+      "orderId": "import-양말 5켤레 세트-9900-2026-10-22",
+      "orderedAt": 1792686757360,
+      "price": 9900,
+      "qty": 1,
+      "site": "moa",
+      "source": "import",
+      "typeId": "underwear"
+    },
+    {
+      "group": "도서/문구",
+      "key": null,
+      "name": "수학 문제집 개념편",
+      "orderId": "import-수학 문제집 개념편-16000-2026-11-03",
+      "orderedAt": 1793723557360,
+      "price": 16000,
+      "qty": 1,
+      "site": "moa",
+      "source": "import",
+      "typeId": "book"
+    },
+    {
+      "group": "기타",
+      "key": null,
+      "name": "스프링 노트 5권",
+      "orderId": "import-스프링 노트 5권-8500-2026-11-12",
+      "orderedAt": 1794501157360,
+      "price": 8500,
+      "qty": 1,
+      "site": "moa",
+      "source": "import",
+      "typeId": "other:기타"
+    },
+    {
+      "group": "패션",
+      "key": null,
+      "name": "오버핏 반팔 티셔츠",
+      "orderId": "import-오버핏 반팔 티셔츠-19900-2026-11-20",
+      "orderedAt": 1795192357360,
+      "price": 19900,
+      "qty": 1,
+      "site": "moa",
+      "source": "import",
+      "typeId": "clothing"
+    }
+  ],
+  "profile": {
+    "traits": {
+      "age": "10대",
+      "habit": "sometimes",
+      "job": "학생",
+      "weakGroups": [
+        "패션"
+      ],
+      "weakMoments": [
+        "late_night"
+      ],
+      "weakTriggers": [
+        "social",
+        "discount"
+      ]
+    }
+  },
+  "budget": 50000,
+  "settings": {
+    "assistant": {
+      "local": {
+        "model": "qwen3.5:4b",
+        "url": "http://127.0.0.1:11434"
+      },
+      "provider": "rules"
+    }
+  }
+}

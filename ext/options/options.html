@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <script src="../../sg-web.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>소비가드 설정</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <img src="../icons/icon48.png" alt="" width="32" height="32">
+      <div><h1>소비가드 설정</h1><p id="who" class="muted"></p></div>
+    </div>
+  </header>
+
+  <main class="wrap" id="app">
+    <section id="login-box" class="card" hidden>
+      <h2>먼저 시작해 주세요</h2>
+      <p class="muted">이메일로 회원가입하거나 구글 계정으로 시작하세요. 구글 계정은 처음엔 가입, 다음부턴 로그인돼요.</p>
+      <div class="row wrap-row"><a class="btn" href="../signup/signup.html">회원가입</a><a class="btn ghost" href="../signup/signup.html#login">이메일로 로그인</a></div>
+      <button class="btn google" id="google-start"><img src="google.svg" alt="" width="18" height="18"> Google 계정으로 시작하기</button>
+      <div id="google-confirm" class="confirm" hidden></div>
+      <details class="local-start"><summary>가입 없이 이 컴퓨터에서만 쓰기</summary>
+        <form id="login-form" class="row">
+          <input id="login-id" type="text" placeholder="예) 홍길동" maxlength="30" aria-label="이름 또는 아이디">
+          <button class="btn ghost" type="submit">시작하기</button>
+        </form>
+      </details>
+    </section>
+
+    <div id="settings" hidden>
+      <nav class="tabs" aria-label="설정 메뉴">
+        <span class="nav-g">내 정보</span><a href="#account">계정·백업</a><a href="#traits">나의 특징</a><a href="#basic">기본</a>
+        <span class="nav-g">기록</span><a href="#history">구매 기록</a><a href="#stats">나의 그래프</a><a href="#logs">검색·결정 기록</a><a href="#data">데이터</a>
+        <span class="nav-g">판단</span><a href="#formula">내 위험도 공식</a><a href="#how">판단 기준</a>
+        <span class="nav-g">AI · 연결</span><a href="#ai">자체 AI</a><a href="#naver">네이버 API</a>
+      </nav>
+
+      <section id="account" class="card">
+        <h2>계정·백업</h2>
+        <div id="account-info" class="account-box"></div>
+        <div id="link-box" hidden>
+          <p class="muted">지금은 이 컴퓨터 전용 계정이에요. Google 계정을 연결하면 지금까지의 기록을 그대로 옮기고, 그 계정에 백업해요.</p>
+          <button class="btn google" id="link-google"><img src="google.svg" alt="" width="18" height="18"> Google 계정 연결하기</button>
+          <div id="link-confirm" class="confirm" hidden></div>
+        </div>
+        <div id="backup-box" hidden>
+          <h3>백업</h3>
+          <p class="muted">구매 기록·나의 특징·예산·아낀 돈·만족도 답변·개인 가중치를 압축해서 <b>내 Google 계정의 크롬 동기화 저장 공간</b>에 자동으로 저장해요 (기록이 바뀌면 30초 뒤). 같은 Google 계정으로 로그인한 크롬이면 다른 컴퓨터에서도 가입할 때 자동으로 불러와요.</p>
+          <p id="backup-status" class="muted"></p>
+          <div class="row wrap-row">
+            <button class="btn" id="backup-now">지금 백업</button>
+            <button class="btn ghost" id="backup-restore">백업에서 불러오기</button>
+            <button class="btn ghost danger" id="backup-delete">백업 지우기</button>
+          </div>
+        </div>
+        <details class="advanced"><summary>고급: Google 로그인 창으로 계정 고르기</summary>
+          <p class="muted">기본은 크롬에 로그인된 Google 계정을 그대로 써요. 크롬 로그인과 다른 계정을 쓰고 싶으면, Google Cloud Console에서 OAuth 클라이언트 ID(웹 애플리케이션)를 만들고 아래 리디렉션 주소를 등록한 뒤 ID를 넣으세요.</p>
+          <p class="muted">리디렉션 주소: <code id="oauth-redirect"></code></p>
+          <div class="row">
+            <input id="oauth-id" type="text" placeholder="…apps.googleusercontent.com" autocomplete="off" aria-label="OAuth 클라이언트 ID">
+            <button class="btn ghost" id="oauth-save">저장</button>
+          </div>
+        </details>
+        <div class="row wrap-row" style="margin-top:14px"><button class="btn ghost" id="logout2">로그아웃</button></div>
+      </section>
+
+      <section id="traits" class="card">
+        <h2>나의 특징</h2>
+        <p class="muted">가입할 때 고른 특징이에요. 위험도를 계산할 때 '나의 약한 부분'으로 반영돼요 (예: 늦은 밤에 약하다고 했으면 밤에 더 조심하라고 알려 줘요).</p>
+        <div class="intro-box">
+          <label>나에 대해 자유롭게 써 주세요 <span class="muted">— AI가 읽고 아래 항목을 골라 프로필을 만들어요</span>
+            <textarea id="intro" rows="4" maxlength="1200" placeholder="예) 30대 직장인이에요. 퇴근하고 밤에 누워서 쇼핑 앱을 자주 봐요. 전자기기랑 야식을 자꾸 사요. 타임딜을 보면 못 참아요. 여행 가려고 200만 원 모으는 중이고 월급날은 25일이에요."></textarea></label>
+          <div class="row wrap-row"><button class="btn" id="ai-profile" type="button"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5 12.7 8l4.5 1.7-4.5 1.7L11 15.9l-1.7-4.5L4.8 9.7 9.3 8Z"/><path d="M18 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z"/></svg>AI로 내 프로필 만들기</button><span id="ai-profile-state" class="muted"></span></div>
+          <div id="ai-profile-card"></div>
+        </div>
+        <div class="grid"><label>불러 드릴 이름<input id="display-name" type="text" maxlength="20" placeholder="예) 홍길동"></label></div>
+        <div id="traits-form" class="traits"></div>
+        <div class="grid">
+          <label>지금 모으는 돈 (이름)<input id="goal-name" type="text" maxlength="20" placeholder="예) 여행"></label>
+          <label>목표 금액 (원)<input id="goal-amount" type="number" min="0" step="10000" placeholder="예) 2000000"></label>
+          <label>월급·용돈 받는 날 (매달)<input id="payday" type="number" min="1" max="31" placeholder="예) 25"></label>
+        </div>
+        <button class="btn" id="save-traits">저장</button>
+      </section>
+
+      <section id="basic" class="card">
+        <h2>기본 설정</h2>
+        <div class="grid">
+          <label>한 달 쇼핑 예산 (원)<input id="budget" type="number" min="0" step="10000" placeholder="예) 500000"></label>
+          <label>위험할 때 결제를 멈춰 두는 시간 (분)<input id="hold" type="number" min="1" max="1440"></label>
+        </div>
+        <label class="check"><input id="auto-open" type="checkbox"> 상품 화면에서 주의 이상이면 옆 패널을 자동으로 열기</label>
+        <h3>소비가드를 사용할 쇼핑몰</h3>
+        <div class="sites">
+          <label class="check"><input type="checkbox" data-site="coupang"> 쿠팡</label>
+          <label class="check"><input type="checkbox" data-site="naver"> 네이버 쇼핑 (스마트스토어·브랜드스토어·네이버페이)</label>
+          <label class="check"><input type="checkbox" data-site="11st"> 11번가</label>
+          <label class="check"><input type="checkbox" data-site="moa"> 모아마켓 (시연용 가상 쇼핑몰)</label>
+        </div>
+        <button class="btn" id="save-basic">저장</button>
+      </section>
+
+      <section id="history" class="card">
+        <h2>구매 기록 <span id="purchase-count" class="pill"></span></h2>
+        <p class="muted">"평소 무엇을 얼마에 사는지" 판단하는 데 쓰여요. 쇼핑몰 주문내역 화면을 열면 소비가드가 주문을 찾아서, 확인을 받은 뒤 가져와요.</p>
+        <div class="row wrap-row">
+          <a class="btn ghost" href="https://mc.coupang.com/ssr/desktop/order/list" target="_blank" rel="noopener">쿠팡 주문목록 열기<svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-8.5 8.5"/><path d="M18 13.5v5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h5"/></svg></a>
+          <a class="btn ghost" href="https://pay.naver.com/pc/history" target="_blank" rel="noopener">네이버페이 구매내역 열기<svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-8.5 8.5"/><path d="M18 13.5v5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h5"/></svg></a>
+          <button class="btn ghost" id="demo-load">예시 기록 불러오기</button>
+          <button class="btn ghost danger" id="demo-clear">예시 기록 지우기</button>
+        </div>
+        <h3>직접 추가</h3>
+        <form id="add-form" class="grid add">
+          <label>상품명<input id="add-name" type="text" required placeholder="예) 에어팟 프로 2"></label>
+          <label>가격 (원)<input id="add-price" type="number" min="1" required placeholder="예) 299000"></label>
+          <label>수량<input id="add-qty" type="number" min="1" value="1"></label>
+          <label>구매일<input id="add-date" type="date"></label>
+          <button class="btn" type="submit">추가</button>
+        </form>
+        <h3>그룹별 평소 금액</h3>
+        <table class="table" id="baseline"></table>
+        <h3>최근 구매 기록</h3>
+        <table class="table" id="purchases"></table>
+      </section>
+
+      <section id="stats" class="card">
+        <h2>나의 쇼핑 그래프</h2>
+        <p class="muted">결제할 때 소비가드가 확인한 기록과 구매 기록으로 그려요. 막대나 점에 마우스를 올리면 자세한 값이 보여요.</p>
+        <div class="tiles" id="stat-tiles"></div>
+        <h3>월별 쓴 돈</h3>
+        <div id="chart-spend"></div>
+        <h3>구매율 추세 <span class="muted">— 결제 버튼을 누른 뒤 실제로 산 비율 (주별)</span></h3>
+        <div id="chart-rate"></div>
+        <h3>분류별 쓴 돈 <span class="muted">— 최근 90일</span></h3>
+        <div id="chart-groups"></div>
+      </section>
+
+      <section id="logs" class="card">
+        <h2>검색·결정 기록</h2>
+        <div class="grid two">
+          <div>
+            <h3>최근 검색 <span id="log-count" class="muted"></span></h3>
+            <ul id="search-logs" class="list"></ul>
+            <button class="btn ghost danger" id="clear-logs">검색 기록 비우기</button>
+          </div>
+          <div>
+            <h3>결제 확인 결과 <span id="dec-count" class="muted"></span></h3>
+            <ul id="decisions" class="list"></ul>
+            <p class="muted">아낀 돈: <b id="saved"></b></p>
+          </div>
+        </div>
+        <button class="btn ghost danger" id="clear-views">상품 조회·장바구니 기록 비우기</button>
+      </section>
+
+      <section id="data" class="card">
+        <h2>데이터</h2>
+        <p class="muted">기록은 이 컴퓨터의 크롬 저장소에 있고, Google 계정이면 그 계정의 크롬 동기화 저장 공간에 백업돼요. 소비가드는 따로 서버를 두지 않아요. 파일로도 보관할 수 있어요.</p>
+        <div class="row wrap-row">
+          <button class="btn ghost" id="export">내 기록 내보내기 (파일)</button>
+          <label class="btn ghost file-btn">파일에서 불러오기<input id="import-file" type="file" accept="application/json,.json" hidden></label>
+          <button class="btn ghost danger" id="reset">이 계정 기록 모두 지우기</button>
+          <button class="btn ghost" id="logout">로그아웃</button>
+        </div>
+      </section>
+
+      <section id="formula" class="card">
+        <h2>내 위험도 공식</h2>
+        <p class="muted">위험도는 여러 신호 점수의 합이에요. 산 물건을 며칠 뒤 "잘 쓰고 있나요?"라고 여쭤보고, 그 답으로 신호마다 <b>나에게 맞는 가중치</b>(0.5~2배)를 배워요. "괜히 샀어요"가 나온 구매에서 컸던 신호는 가중치가 올라가고, "잘 쓰고 있어요"인 구매에서 컸던 신호는 내려가요.</p>
+        <div id="formula-summary" class="muted"></div>
+        <table class="table" id="weights"></table>
+        <h3>산 물건 만족도 답변</h3>
+        <ul id="feedback-list" class="list"></ul>
+        <h3>계속 쌓이는 데이터</h3>
+        <ul class="notes">
+          <li><b>자동으로</b>: 검색어, 본 상품과 머문 시간·다시 본 날, 장바구니, 결제 시도와 결정, 산 물건(주문 완료·주문내역), 상품 가격(상품 화면·검색 결과·다른 쇼핑몰), 리뷰 분석.</li>
+          <li><b>내가 알려 주는 것</b>: 나의 특징, 예산·모으는 돈, 산 물건 만족도(위험도 공식을 고치는 정답).</li>
+          <li><b>다른 쇼핑몰에서</b>: 11번가 검색, 네이버 쇼핑 API(키를 넣은 경우), 쿠팡은 직접 검색해 본 결과.</li>
+          <li>가격 기록은 상품 정보라 이 컴퓨터에만 두고, 계정 백업에는 넣지 않아요.</li>
+        </ul>
+        <button class="btn ghost danger" id="reset-model">배운 가중치 처음으로</button>
+      </section>
+
+      <section id="how" class="card">
+        <h2>판단 기준</h2>
+        <p class="muted">위험도는 아래 점수의 합(0~100)이에요. 결제 확인 창의 "왜 이 점수인가요?"에서 상품마다 실제 점수를 볼 수 있어요.</p>
+        <table class="table">
+          <tr><th>항목</th><th>기준</th><th>점수</th></tr>
+          <tr><td>미리 알아봤는지</td><td>최근 7일 관련 검색 0번 / 1번 · 후기·단점 검색, 전날부터 본 상품, 장바구니에 담아 둔 상품은 0점 · 검색 기록이 적은 처음 사용자는 유예</td><td>30 / 15</td></tr>
+          <tr><td>평소 구매 습관</td><td>처음 사 보는 그룹 · 평소 1회 금액(중간값)의 3배 / 2배 / 1.5배 초과 · 한 번만 사 본 그룹 +4</td><td>20 · 25 / 18 / 10</td></tr>
+          <tr><td>비슷한 물건 중복</td><td>소모품이 아닌 같은 종류를 90일 안에 또 구매</td><td>15</td></tr>
+          <tr><td>재구매 시기</td><td>소모품: 주기가 됐으면 감점 / 너무 일찍 사면 가점</td><td>−10 / +8</td></tr>
+          <tr><td>결제 속도</td><td>상품을 처음 본 뒤 30초 / 3분 / 30분 안에 결제</td><td>20 / 10 / 4</td></tr>
+          <tr><td>서두르게 만드는 요소</td><td>'오늘만·마감임박' 같은 문구, 할인율 50% 이상, 타임딜 유입, 랜덤 상품</td><td>최대 16</td></tr>
+          <tr><td>이번 달 예산</td><td>결제하면 예산 초과 / 80% 초과 · 한 번에 예산의 30% 이상 +6</td><td>20 / 8</td></tr>
+          <tr><td>결제 시간대</td><td>새벽 0~5시 / 밤 11시</td><td>10 / 5</td></tr>
+          <tr><td>연속 결제</td><td>24시간에 2번 이상 / 일주일에 4번 이상</td><td>10 / 6</td></tr>
+          <tr><td>리뷰 평가</td><td>평점 4.0 미만 · 1~2점 리뷰 15% 이상</td><td>4 + 4</td></tr>
+          <tr><td>나의 약한 부분</td><td>자주 사게 된다고 고른 종류 8 · 약한 때(늦은 밤 6 / 저녁·주말 4 / 월급 직후 3일 5) · 끌리는 것(마감 문구·큰 할인·추천 글·사은품 각 4) · 충동구매를 자주 한다고 했으면 +3</td><td>최대 18</td></tr>
+          <tr><td>이 종류를 산 뒤 후회</td><td>같은 그룹을 사고 '괜히 샀어요'라고 답한 비율 40% 이상 (6 + 후회 횟수×3) · 잘 쓰고 있다는 답이 2번 이상이면 감점</td><td>최대 14 / −4</td></tr>
+          <tr><td>모으는 돈</td><td>결제 금액이 목표 금액의 10% 이상 / 30% 이상</td><td>4 / 8</td></tr>
+          <tr><td>가격 판단</td><td>다른 쇼핑몰에서 같은 상품이 5% / 15% 이상 쌈 · 최근 30일 중 가장 비쌈 5 · 할인 전 가격이 부풀려진 것 같음 4</td><td>최대 12</td></tr>
+          <tr><td>개인 가중치</td><td>위 점수마다 곱하는 값. 산 물건 만족도 답변으로 배움 (처음엔 모두 1)</td><td>×0.5~2</td></tr>
+        </table>
+        <ul class="notes">
+          <li>0~39 안심(그대로 결제) · 40~69 주의(이유만 표시) · 70~100 위험(결제를 멈추고 사용 목적 질문).</li>
+          <li>처음 사용자 보정: 자주 사던 그룹이고 평소 금액의 1.5배 이내면 최대 39점, 처음 사는 그룹이거나 2배 초과면 최소 70점 (구매 기록이 3건 이상일 때).</li>
+          <li>1만 원 미만 결제는 막지 않고(최대 39점), 3만 원 미만은 위험까지 올리지 않아요(최대 69점). 예산 초과는 예외.</li>
+          <li>답변 판정: 언제 25 + 어디서 25 + 무엇에 30 + 상품 본래 용도와 맞음 20. '그냥·세일·예뻐서'가 주된 이유면 −40이고 본래 용도와 다르면 충동구매로 판정. 70점 이상이면 결제 보류 해제.</li>
+        </ul>
+      </section>
+
+      <section id="ai" class="card">
+        <h2>자체 AI <span class="pill">상품 상담·프로필</span></h2>
+        <p class="muted">상품 화면의 <b>AI 상담</b> 탭(상품 분석·질문하기)과 <b>나에 대해 쓰면 프로필을 만들어 주는</b> 기능에 쓰는 AI예요.
+          ① Gemini(아래에서 켠 경우) → ② 내 컴퓨터 AI(Ollama, 무료) → ③ Claude(아래에서 켠 경우) → ④ 기본 분석(AI 없이 정해진 방식) 순서로 써요. 어느 경우에도 답은 나와요.</p>
+        <div id="ai-status" class="status-box"></div>
+        <div class="grid">
+          <label>사용할 AI<select id="as-provider">
+            <option value="auto">자동 (Gemini → 내 컴퓨터 AI → Claude → 기본 분석)</option>
+            <option value="gemini">Gemini만</option>
+            <option value="local">내 컴퓨터 AI만 (상품 정보가 밖으로 안 나감)</option>
+            <option value="claude">Claude만</option>
+            <option value="rules">AI 없이 기본 분석만</option>
+          </select></label>
+          <label>내 컴퓨터 AI 모델<input id="as-model" type="text" placeholder="qwen3.5:4b" autocomplete="off"></label>
+        </div>
+        <div class="row wrap-row">
+          <button class="btn" id="as-save">저장</button>
+          <button class="btn ghost" id="as-check">다시 확인</button>
+          <button class="btn ghost" id="as-try">시험해 보기</button>
+        </div>
+        <div id="as-try-result" class="confirm" hidden></div>
+        <details id="as-help" class="advanced"><summary>내 컴퓨터 AI(Ollama) 연결하는 방법</summary>
+          <ol class="notes">
+            <li><a href="https://ollama.com/download" target="_blank" rel="noopener">Ollama</a>를 설치하고 명령 창에서 모델을 받아요: <code>ollama pull qwen3.5:4b</code></li>
+            <li>소비가드 폴더의 <b>소비가드 AI 연결.bat</b>을 더블클릭해요. 이 확장프로그램만 Ollama를 쓸 수 있게 허용하고 Ollama를 다시 켜요.</li>
+            <li>위의 <b>다시 확인</b>을 누르면 "연결됨"으로 바뀌어요.</li>
+          </ol>
+          <p class="muted">직접 설정하려면: 환경 변수 <code>OLLAMA_ORIGINS</code>에 <code id="ext-origin"></code>를 넣고 Ollama를 다시 켜세요. (Ollama는 기본적으로 웹페이지·확장프로그램의 접속을 막아 둬요.)</p>
+        </details>
+        <ul class="notes">
+          <li>내 컴퓨터 AI는 상품 정보와 질문을 인터넷으로 보내지 않아요. 컴퓨터 성능에 따라 한 번 답하는 데 20~40초쯤 걸려요.</li>
+          <li>상품과 관계없는 질문(날씨·코딩·잡담 등)에는 답하지 않고, 이 상품에 대해 물어보도록 안내해요. 카드 번호·비밀번호 같은 정보는 AI에 보내지 않고 바로 거절해요.</li>
+          <li>Claude를 쓰면 상품 정보·리뷰 요약·질문과 함께 '내 프로필 요약'(예: 30대 직장인, 늦은 밤에 약함)이 전송돼요. 이름·구매 기록은 보내지 않아요.</li>
+        </ul>
+
+        <h3 id="gemini">Gemini <span class="pill">추천 · 무료 키 가능</span></h3>
+        <p class="muted">Google의 Gemini API 키를 넣으면 소비가드가 훨씬 똑똑해져요.
+          <b>① 상품 학습</b>: 상품을 열면 상세페이지 글·표·<b>상세 이미지</b>를 통째로 읽어 사양·주의점을 정리하고 '상세페이지 참조' 항목을 채워요.
+          <b>② AI 리뷰 분석</b>: 가져온 리뷰를 모두 읽고 주제별 장단점, 광고성 리뷰 의심, 후회·반품 이유, 나에게 중요한 점을 알려 줘요.
+          <b>③ AI 가격 판단</b>: 지금 가격·와우가·가격 기록·다른 쇼핑몰·비슷한 상품을 함께 보고 지금 사도 되는 가격인지 판단해요.
+          <b>④ 웹 검색</b>(결제 등록한 키): 신모델·출시일·다른 쇼핑몰 최저가를 지금 시점의 웹에서 찾아 출처와 함께 보여 줘요.</p>
+        <div class="keyflow" id="gm-flow">
+          <div class="keystep"><b>1</b><div><button type="button" class="btn" id="gm-get"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15.5" r="3.6"/><path d="m10.6 13 8.7-8.7M16.2 7.4l2.6 2.6"/></svg>Google AI Studio에서 무료 키 받기<svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-8.5 8.5"/><path d="M18 13.5v5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h5"/></svg></button>
+            <p class="muted">새 탭에 Google AI Studio의 API 키 화면이 열려요. 처음 한 번은 크롬이 <b>'복사한 내용 읽기'</b>를 허락할지 물어봐요 — 허락하면 다음 단계가 저절로 돼요.</p></div></div>
+          <div class="keystep"><b>2</b><div><p>AI Studio에서 키 옆 <b>복사 아이콘(API 키 복사)</b>을 누르고 <b>이 탭으로 돌아오면 끝</b>이에요. 소비가드가 복사한 키를 바로 받아 <b>저장하고 연결을 확인</b>해요.
+            키가 없으면 먼저 <b>API 키 만들기</b>를 눌러요 (Google 계정만 있으면 무료).</p>
+            <p class="muted">저절로 안 되면 아래 칸을 누르고 <b>Ctrl + V</b> — 붙여넣기만 해도 바로 연결돼요.</p></div></div>
+        </div>
+        <label class="check"><input id="gm-on" type="checkbox"> Gemini 사용</label>
+        <div class="grid">
+          <label>Gemini API 키 <span id="gm-key-state" class="muted"></span><input id="gm-key" type="password" autocomplete="off" placeholder="여기에 붙여넣기 (Ctrl + V)"></label>
+          <label>모델<select id="gm-model"></select></label>
+        </div>
+        <p id="gm-auto" class="status-box" hidden></p>
+        <label class="check"><input id="gm-learn" type="checkbox"> 상품을 열면 상세페이지·상세 이미지를 자동으로 읽어 정리 (상품 학습)</label>
+        <label class="check"><input id="gm-reviews" type="checkbox"> 리뷰를 자동으로 AI 분석</label>
+        <label class="check"><input id="gm-price" type="checkbox"> 가격을 자동으로 AI 판단</label>
+        <label class="check"><input id="gm-search" type="checkbox"> 웹 검색 사용 (결제 등록한 키만 · 매달 5,000번까지 무료)<span id="gm-search-note" class="muted"></span></label>
+        <p class="muted small">무료 등급 키는 모델마다 하루에 쓸 수 있는 횟수가 정해져 있어요 (2026년 11월 기준 3.5 Flash는 하루 20번). 다 쓰거나 붐비면 소비가드가 다른 모델(3.5 Flash-Lite 등)로 넘어가니 그대로 쓰면 돼요.</p>
+        <div class="grid">
+          <label>자동 분석 하루 최대 횟수<input id="gm-cap" type="number" min="5" max="1000" step="5"></label>
+        </div>
+        <div class="row wrap-row">
+          <button class="btn" id="gm-save">저장</button>
+          <button class="btn ghost" id="gm-test">연결 확인</button>
+          <button class="btn ghost danger" id="gm-remove">키 지우기</button>
+          <span id="gm-result" class="muted"></span>
+        </div>
+        <ul class="notes">
+          <li>보내는 정보: 상품명·가격·쇼핑몰 표·상세 설명 글·상세 이미지·리뷰, AI 상담 질문, 그리고 짧은 '내 프로필 요약'(예: 20대 직장인, 타임딜에 약함). 이름·이메일·구매 기록은 보내지 않아요.</li>
+          <li><b>무료 등급 키</b>는 Google이 입력 내용을 서비스 개선에 쓸 수 있어요(Google 약관). 결제를 등록한 키는 쓰지 않아요. 웹 검색은 결제를 등록한 키에서만 돼요.</li>
+          <li>자동 분석은 같은 상품이면 다시 하지 않고(상품 학습 7일·리뷰 1일·가격 12시간 보관), 하루 최대 횟수를 넘으면 버튼을 눌렀을 때만 해요.</li>
+          <li>키는 이 컴퓨터에만 암호화해 저장되고 쇼핑몰 화면으로는 절대 보내지 않아요.</li>
+          <li><b>키는 비밀번호와 같아요.</b> 채팅·메신저·스크린샷으로 다른 사람(AI 채팅 포함)에게 보여 주지 마세요. 보였다면 AI Studio에서 그 키를 <b>삭제</b>하고 새로 만들어 여기서만 받으세요.</li>
+          <li>'복사한 내용 읽기'는 키 받기 버튼을 누른 뒤 15분 동안, 이 화면으로 돌아왔을 때만 써요. 키 모양(AIza…)이 아닌 복사 내용은 읽어도 쓰지 않고 어디에도 보내지 않아요. 받은 뒤에는 클립보드의 키를 지워요.</li>
+        </ul>
+
+        <h3>Claude <span class="pill">선택</span></h3>
+        <p class="muted">Claude API 키를 넣으면 AI가 <b>상품 정보와 실제 구매자 리뷰</b>를 읽고 확인 질문을 만들고, 사용 목적 답변을 더 정확하게 판정해요.
+          키가 없어도 소비가드는 규칙 기반으로 모두 동작해요.</p>
+        <label class="check"><input id="ai-on" type="checkbox"> AI 분석 사용</label>
+        <div class="grid">
+          <label>Claude API 키 <span id="ai-key-state" class="muted"></span><input id="ai-key" type="password" autocomplete="off" placeholder="sk-ant-…"></label>
+          <label>모델<select id="ai-model"></select></label>
+        </div>
+        <div class="row wrap-row">
+          <button class="btn" id="ai-save">저장</button>
+          <button class="btn ghost" id="ai-test">연결 확인</button>
+          <button class="btn ghost danger" id="ai-remove">키 지우기</button>
+          <span id="ai-result" class="muted"></span>
+        </div>
+        <ul class="notes">
+          <li>보내는 정보: 상품명·가격·분류·리뷰 발췌, 그리고 결제 확인 창에 직접 쓴 답변. 이름·구매 기록은 보내지 않아요.</li>
+          <li>비용은 API 키 주인에게 청구돼요. 주의 이상인 상품에서만 분석하고, 같은 상품은 7일 동안 다시 묻지 않아요.</li>
+          <li>키는 이 컴퓨터에만 저장되고 쇼핑몰 화면으로는 절대 보내지 않아요.</li>
+        </ul>
+      </section>
+
+      <section id="naver" class="card">
+        <h2>네이버 쇼핑 검색 API <span class="pill">선택</span></h2>
+        <p class="muted">네이버 개발자센터(developers.naver.com)에서 무료로 받은 검색 API 키를 넣으면, 상품을 볼 때 네이버 쇼핑 전체의 가격과 비교해 더 싼 대안을 바로 찾아 드려요.</p>
+        <label class="check"><input id="nv-on" type="checkbox"> 네이버 쇼핑 가격 비교 사용</label>
+        <div class="grid">
+          <label>Client ID <span id="nv-state" class="muted"></span><input id="nv-id" type="text" autocomplete="off"></label>
+          <label>Client Secret<input id="nv-secret" type="password" autocomplete="off"></label>
+        </div>
+        <div class="row wrap-row">
+          <button class="btn" id="nv-save">저장</button>
+          <button class="btn ghost" id="nv-test">연결 확인</button>
+          <button class="btn ghost danger" id="nv-remove">키 지우기</button>
+          <span id="nv-result" class="muted"></span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="../lib/selfupdate.js"></script>
+  <script src="../lib/text.js"></script>
+  <script src="../lib/kb.js"></script>
+  <script src="../lib/profile.js"></script>
+  <script src="../lib/engine.js"></script>
+  <script src="../lib/charts.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

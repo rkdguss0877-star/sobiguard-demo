@@ -1,0 +1,17 @@
+{
+  "_comment": "가상 쇼핑몰 '모아마켓'의 과거 주문 내역 API 응답 예시입니다. daysAgo는 '오늘로부터 며칠 전'이며, 불러올 때 실제 날짜로 바뀝니다.",
+  "orders": [
+    { "orderId": "MO-24001", "productId": "p004", "name": "버즈라이트 E2 무선 이어폰", "category": "전자기기", "price": 89000, "qty": 1, "daysAgo": 410 },
+    { "orderId": "MO-24002", "productId": null, "name": "베이직핏 운동화", "category": "패션", "price": 99000, "qty": 1, "daysAgo": 320 },
+    { "orderId": "MO-24003", "productId": "p005", "name": "타이핑킹 K8 기계식 키보드", "category": "전자기기", "price": 69000, "qty": 1, "daysAgo": 210 },
+    { "orderId": "MO-24004", "productId": null, "name": "데일리 맨투맨", "category": "패션", "price": 49000, "qty": 1, "daysAgo": 150 },
+    { "orderId": "MO-24005", "productId": "p010", "name": "퓨어워시 액체 세탁세제 3L", "category": "생활용품", "price": 15900, "qty": 1, "daysAgo": 135 },
+    { "orderId": "MO-24006", "productId": "p009", "name": "클리어뷰 렌즈 세정액 500ml", "category": "생활용품", "price": 9900, "qty": 1, "daysAgo": 92 },
+    { "orderId": "MO-24007", "productId": "p010", "name": "퓨어워시 액체 세탁세제 3L", "category": "생활용품", "price": 15900, "qty": 1, "daysAgo": 90 },
+    { "orderId": "MO-24008", "productId": "p011", "name": "모닝로스터 원두 1kg", "category": "식품", "price": 24000, "qty": 1, "daysAgo": 65 },
+    { "orderId": "MO-24009", "productId": "p009", "name": "클리어뷰 렌즈 세정액 500ml", "category": "생활용품", "price": 9900, "qty": 1, "daysAgo": 62 },
+    { "orderId": "MO-24010", "productId": "p010", "name": "퓨어워시 액체 세탁세제 3L", "category": "생활용품", "price": 15900, "qty": 1, "daysAgo": 40 },
+    { "orderId": "MO-24011", "productId": "p011", "name": "모닝로스터 원두 1kg", "category": "식품", "price": 24000, "qty": 1, "daysAgo": 35 },
+    { "orderId": "MO-24012", "productId": "p009", "name": "클리어뷰 렌즈 세정액 500ml", "category": "생활용품", "price": 9900, "qty": 1, "daysAgo": 31 }
+  ]
+}
